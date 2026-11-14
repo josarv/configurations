@@ -77,9 +77,11 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(zsh-autosuggestions zsh-syntax-highlighting direnv)
+plugins=(direnv zsh-autosuggestions zsh-syntax-highlighting)
 
 source $ZSH/oh-my-zsh.sh
+typeset -U path
+path=(~/.local/bin $path)
 
 # User configuration
 
@@ -112,3 +114,13 @@ source $ZSH/oh-my-zsh.sh
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+source <(fzf --zsh)
+
+# uutils for interactive use only
+for f in /usr/bin/uu_*; do
+  n=${f#/usr/bin/uu_}
+  (( $+builtins[$n] )) && continue
+  alias "$n"="uu_$n"
+done
+
