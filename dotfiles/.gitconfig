@@ -6,9 +6,9 @@
 [init]
 	defaultBranch = main
 [pull]
-	rebase = false
+	ff = only
 [core]
-	editor = code
+	editor = "code --wait"
 	autocrlf = input
 	pager = less -FRX
 [help]
@@ -18,11 +18,11 @@
 [gpg]
 	format = ssh
 [commit]
-	rebase = false
 	gpgSign = true
 [filter "lfs"]
 	process = git-lfs filter-process
 	required = true
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
-
+[gpg "ssh"]
+	allowedSignersFile = /home/joe/.ssh/allowed_signers
