@@ -2,11 +2,18 @@
 	name = Iosif Arvanitis
 	email = 58145194+josarv@users.noreply.github.com
 	username = josarv
-	signingkey = /home/joe/.ssh/id_ed25519.pub
 [init]
 	defaultBranch = main
+	defaultObjectFormat = sha256
 [pull]
 	ff = only
+[push]
+	autoSetupRemote = true
+[merge]
+	conflictStyle = zdiff3
+[diff]
+	algorithm = histogram
+	colorMoved = default
 [core]
 	editor = "code --wait"
 	autocrlf = input
@@ -19,10 +26,14 @@
 	format = ssh
 [commit]
 	gpgSign = true
+	verbose = true
 [filter "lfs"]
 	process = git-lfs filter-process
 	required = true
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
+[tag]
+	gpgSign = true
 [gpg "ssh"]
-	allowedSignersFile = /home/joe/.ssh/allowed_signers
+	defaultKeyCommand = ssh-add -L
+	allowedSignersFile = ~/.ssh/allowed_signers
